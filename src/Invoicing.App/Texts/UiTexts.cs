@@ -13,6 +13,7 @@ internal static class UiTexts
     public const string DatabaseWriteFailed = "Operaci se nepodařilo uložit do databáze. Zkuste to znovu.";
     public const string InvalidBankAccount = "Neplatné číslo účtu";
     public const string SupplierSaved = "Údaje dodavatele byly uloženy.";
+    public const string CustomerSaveFailed = "Odběratele se nepodařilo uložit. Zkuste to znovu.";
     public const string DefaultLineUnit = "ks";
 
     public static string UnexpectedError(string message) => $"Nastala neočekávaná chyba: {message}";

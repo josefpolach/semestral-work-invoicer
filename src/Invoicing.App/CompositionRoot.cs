@@ -2,6 +2,7 @@ using Invoicing.App.Services;
 using Invoicing.App.ViewModels;
 using Invoicing.App.Views;
 using Invoicing.Ares;
+using Invoicing.Core.Companies;
 using Invoicing.Core.Configuration;
 using Invoicing.Core.Services;
 using Invoicing.Data;
@@ -21,8 +22,12 @@ internal class CompositionRoot(AppSettings settings, string databasePath) : IDis
     public async Task<MainWindow> CreateMainAsync()
     {
         var window = new MainWindow();
-        var dialogs = new DialogService(window);
-        var model = CreateMainModel(dialogs);
+        var database = new SqliteConnectionFactory(databasePath);
+        var customerRepository = new CustomerRepository(database);
+        var companies = new AresCompanyRegistry(_aresHttp, settings.AresBaseUrl.AbsoluteUri);
+        var dialogs = new DialogService(window, customerRepository, companies);
+        var model = CreateMainModel(database, customerRepository, companies, dialogs);
+        dialogs.CustomerCreated += model.Customers.AddCreatedCustomer;
         await model.Supplier.LoadAsync();
         await model.Customers.LoadAsync();
         await model.Documents.LoadAsync();
@@ -30,12 +35,11 @@ internal class CompositionRoot(AppSettings settings, string databasePath) : IDis
         return window;
     }
 
-    private MainWindowViewModel CreateMainModel(IDialogService dialogs)
+    private MainWindowViewModel CreateMainModel(SqliteConnectionFactory database, CustomerRepository customerRepository,
+        ICompanyRegistry companies, IDialogService dialogs)
     {
-        var database = new SqliteConnectionFactory(databasePath);
         var supplierRepository = new SupplierRepository(database);
-        var customerRepository = new CustomerRepository(database);
-        var lookup = new CompanyLookup(new AresCompanyRegistry(_aresHttp, settings.AresBaseUrl.AbsoluteUri), dialogs);
+        var lookup = new CompanyLookup(companies, dialogs);
         var supplier = new SupplierViewModel(supplierRepository, lookup, dialogs, settings.Email);
         var customers = new CustomersViewModel(customerRepository, lookup);
         var documents = CreateDocuments(database, supplierRepository, customerRepository, dialogs);

@@ -11,6 +11,7 @@ namespace Invoicing.App.ViewModels;
 public partial class DocumentEditor : ObservableObject
 {
     private readonly DocumentWorkspace _workspace;
+    private IReadOnlyList<Customer> _customers = [];
     private bool _loading;
 
     [ObservableProperty] private Customer? _selectedCustomer;
@@ -31,7 +32,17 @@ public partial class DocumentEditor : ObservableObject
     internal DocumentService Workflow => _workspace.Workflow;
     internal VatRates Rates { get; }
     internal Supplier? Supplier { get; private set; }
-    public IReadOnlyList<Customer> Customers { get; private set; } = [];
+    public IReadOnlyList<Customer> Customers
+    {
+        get => _customers;
+        private set => SetProperty(ref _customers, value);
+    }
+
+    internal void SelectCreatedCustomer(Customer customer)
+    {
+        Customers = Customers.Append(customer).OrderBy(item => item.Name, StringComparer.Ordinal).ToList();
+        SelectedCustomer = customer;
+    }
 
     internal async Task LoadAsync()
     {
