@@ -11,12 +11,15 @@
         <TextBlock Classes="heading" Text="{Binding Title}" />
         <TextBlock Text="{Binding Status}" />
         <TextBlock Classes="section" Text="Odběratel" />
-        <ComboBox ItemsSource="{Binding Editor.Customers}" SelectedItem="{Binding Editor.SelectedCustomer}"
-                  IsVisible="{Binding CanSelectCustomer}" MinWidth="250">
-          <ComboBox.ItemTemplate>
-            <DataTemplate x:DataType="party:Customer"><TextBlock Text="{Binding Name}" /></DataTemplate>
-          </ComboBox.ItemTemplate>
-        </ComboBox>
+        <WrapPanel IsVisible="{Binding CanSelectCustomer}" ItemSpacing="8" LineSpacing="8">
+          <ComboBox ItemsSource="{Binding Editor.Customers}" SelectedItem="{Binding Editor.SelectedCustomer}"
+                    PlaceholderText="Vyberte odběratele" MinWidth="250">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="party:Customer"><TextBlock Text="{Binding Name}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Content="Nový odběratel" Command="{Binding CreateCustomerCommand}" />
+        </WrapPanel>
         <TextBlock Text="{Binding CustomerName}" IsVisible="{Binding !CanSelectCustomer}" />
         <WrapPanel ItemSpacing="16">
         <StackPanel Spacing="4">

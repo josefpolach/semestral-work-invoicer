@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Invoicing.App.ViewModels"
+             x:Class="Invoicing.App.Views.CustomerFormView" x:DataType="vm:CustomerEditViewModel">
+  <StackPanel Spacing="12">
+    <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="10">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Název" />
+        <TextBox Text="{Binding Form.Name}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="IČO" />
+        <TextBox Text="{Binding Form.Ico}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="Ulice" />
+        <TextBox Text="{Binding Form.Street}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="DIČ" />
+        <TextBox Text="{Binding Form.Dic}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="Obec" />
+        <TextBox Text="{Binding Form.City}" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Text="PSČ" />
+        <TextBox Text="{Binding Form.PostalCode}" />
+      </StackPanel>
+    </UniformGrid>
+    <StackPanel Spacing="4">
+      <TextBlock Text="E-mail" />
+      <TextBox Text="{Binding Email}" />
+    </StackPanel>
+    <ItemsControl ItemsSource="{Binding Messages}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="x:String"><TextBlock Classes="message" Text="{Binding .}" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

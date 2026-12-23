@@ -3,15 +3,20 @@ using Avalonia.Platform.Storage;
 using Invoicing.App.Texts;
 using Invoicing.App.ViewModels;
 using Invoicing.App.Views;
+using Invoicing.Core.Companies;
+using Invoicing.Core.Parties;
+using Invoicing.Core.Repositories;
 
 namespace Invoicing.App.Services;
 
 /// <summary>Opens modal windows and asks the desktop platform to choose an export file.</summary>
-internal class DialogService(Window main) : IDialogService
+internal class DialogService(Window main, ICustomerRepository customers, ICompanyRegistry companies) : IDialogService
 {
     // The newest open dialog owns the next one.
     private readonly Stack<Window> _windows = new();
     private Window Owner => _windows.TryPeek(out var window) ? window : main;
+
+    public event Action<Customer>? CustomerCreated;
 
     public async Task ShowMessageAsync(string message) => await OpenMessageAsync(message, false);
     public Task<bool> ConfirmAsync(string message) => OpenMessageAsync(message, true);
@@ -50,6 +55,21 @@ internal class DialogService(Window main) : IDialogService
         window.Closing += (_, args) => args.Cancel = model.IsSending;
         model.CloseRequested += result => window.Close(result);
         return ShowAsync(window);
+    }
+
+    public async Task<Customer?> CreateCustomerAsync()
+    {
+        var model = new NewCustomerViewModel(customers, new CompanyLookup(companies, this));
+        var window = new NewCustomerWindow { DataContext = model };
+        window.Closing += (_, args) => args.Cancel = model.IsBusy;
+        model.CloseRequested += window.Close;
+        await ShowAsync(window);
+        if (model.CreatedCustomer is Customer customer)
+        {
+            CustomerCreated?.Invoke(customer);
+        }
+
+        return model.CreatedCustomer;
     }
 
     private Task<bool> OpenMessageAsync(string message, bool confirm) =>

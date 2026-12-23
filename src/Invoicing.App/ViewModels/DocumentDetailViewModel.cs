@@ -72,6 +72,16 @@ public partial class DocumentDetailViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanSave))]
     private Task SaveAsync() => RunDatabaseActionAsync(() => _documents.SaveDraftAsync(Document));
 
+    [RelayCommand(CanExecute = nameof(CanSelectCustomer))]
+    private Task CreateCustomerAsync() => RunBusyActionAsync(async () =>
+    {
+        var customer = await _dialogs.CreateCustomerAsync();
+        if (customer is not null)
+        {
+            Editor.SelectCreatedCustomer(customer);
+        }
+    });
+
     [RelayCommand(CanExecute = nameof(CanSave))]
     private Task IssueAsync() => RunDatabaseActionAsync(IssueAfterConfirmationAsync);
 
@@ -230,6 +240,7 @@ public partial class DocumentDetailViewModel : ObservableObject
     private void NotifyCommands()
     {
         SaveCommand.NotifyCanExecuteChanged();
+        CreateCustomerCommand.NotifyCanExecuteChanged();
         IssueCommand.NotifyCanExecuteChanged();
         MarkPaidCommand.NotifyCanExecuteChanged();
         CancelDocumentCommand.NotifyCanExecuteChanged();

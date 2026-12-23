@@ -20,46 +20,12 @@
     <ScrollViewer Grid.Column="1">
       <StackPanel Spacing="12">
         <TextBlock Classes="section" Text="Údaje odběratele" />
-        <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="10">
-      <StackPanel Spacing="4">
-        <TextBlock Text="Název" />
-        <TextBox Text="{Binding Editor.Form.Name}" />
-      </StackPanel>
-      <StackPanel Spacing="4">
-        <TextBlock Text="IČO" />
-        <TextBox Text="{Binding Editor.Form.Ico}" />
-      </StackPanel>
-      <StackPanel Spacing="4">
-        <TextBlock Text="Ulice" />
-        <TextBox Text="{Binding Editor.Form.Street}" />
-      </StackPanel>
-      <StackPanel Spacing="4">
-        <TextBlock Text="DIČ" />
-        <TextBox Text="{Binding Editor.Form.Dic}" />
-      </StackPanel>
-      <StackPanel Spacing="4">
-        <TextBlock Text="Obec" />
-        <TextBox Text="{Binding Editor.Form.City}" />
-      </StackPanel>
-      <StackPanel Spacing="4">
-        <TextBlock Text="PSČ" />
-        <TextBox Text="{Binding Editor.Form.PostalCode}" />
-      </StackPanel>
-        </UniformGrid>
-      <StackPanel Spacing="4">
-        <TextBlock Text="E-mail" />
-        <TextBox Text="{Binding Editor.Email}" />
-      </StackPanel>
+        <views:CustomerFormView DataContext="{Binding Editor}" />
         <WrapPanel>
           <Button Content="Nový" Command="{Binding NewCommand}" Margin="0,0,8,8" />
           <Button Content="Načíst z ARES" Command="{Binding LoadCompanyCommand}" Margin="0,0,8,8" />
           <Button Classes="accent" Content="Uložit" Command="{Binding SaveCommand}" Margin="0,0,0,8" />
         </WrapPanel>
-      <ItemsControl ItemsSource="{Binding Editor.Messages}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="x:String"><TextBlock Classes="message" Text="{Binding .}" /></DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
       </StackPanel>
     </ScrollViewer>
   </Grid>

@@ -30,6 +30,16 @@ public partial class CustomersViewModel : ObservableObject
         Filter();
     }
 
+    internal void AddCreatedCustomer(Customer customer)
+    {
+        _all = _all.Append(customer).OrderBy(item => item.Name, StringComparer.Ordinal).ToList();
+        var selection = Selected;
+        var editor = Editor;
+        Items = GetFilteredItems();
+        Selected = selection;
+        Editor = editor;
+    }
+
     partial void OnSearchChanged(string? value) => Filter();
 
     partial void OnSelectedChanged(Customer? value)
@@ -76,10 +86,12 @@ public partial class CustomersViewModel : ObservableObject
     private void HandleEditorChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs args) =>
         SaveCommand.NotifyCanExecuteChanged();
 
-    private void Filter()
+    private void Filter() => Items = GetFilteredItems();
+
+    private IReadOnlyList<Customer> GetFilteredItems()
     {
         var query = Search?.Trim() ?? string.Empty;
-        Items = _all.Where(customer => Includes(customer.Name, query) ||
+        return _all.Where(customer => Includes(customer.Name, query) ||
             Includes(customer.Ico, query) || Includes(customer.City, query)).ToList();
     }
 
