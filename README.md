@@ -9,7 +9,7 @@ A Czech desktop app for maintaining supplier and customer records, issuing VAT i
 - Rider or another .NET IDE
 - `zip` or Python 3 for the Windows archive
 
-On CachyOS, install the main tools with `paru -S dotnet-sdk docker docker-compose`. Start Docker and make sure your account can run Docker commands.
+On CachyOS, install the main tools with `paru -S dotnet-sdk-10.0 docker docker-compose`. Start Docker and make sure your account can run Docker commands.
 
 ## Setup
 
